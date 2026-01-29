@@ -1,0 +1,386 @@
+/* ================== Variables ================== */
+:root{
+  --color-vino-700:#6b0f2a;
+  --color-vino-600:#7f1535;
+  --color-vino-500:#8e1a3c;
+  --color-vino-400:#a3264b;
+  --color-vino-300:#b54a67;
+
+  --color-bg:#ffffff;
+  --color-text:#1f2937;
+  --color-muted:#6b7280;
+  --color-border:#e5e7eb;
+
+  --radius:22px;
+  --radius-sm:12px;
+  --shadow:0 10px 20px rgba(0,0,0,.06);
+  --container:1100px;
+  --btn-text-on-primary:#ffffff;
+
+  
+}
+
+/* ================== Reset y Layout base ================== */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans";
+  background:var(--color-bg);
+  color:var(--color-text);
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+.container{width:100%;max-width:var(--container);margin:auto;padding:0 28px}
+.main{flex:1;}
+
+/* ================== Navbar ================== */
+.navbar{
+  background:linear-gradient(180deg,var(--color-vino-700),var(--color-vino-500));
+  color:#fff;
+  position:sticky;top:0;z-index:10;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+}
+.nav-content{display:flex;align-items:center;justify-content:space-between;height:72px;}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.brand-logo{height:42px;width:auto;display:block;}
+.brand-text{color:#fff;font-weight:700;font-size:22px;letter-spacing:.5px}
+.nav{display:flex;gap:16px;align-items:center}
+.nav-link{
+  color:#f3f4f6;text-decoration:none;padding:10px 16px;border-radius:14px;border:1px solid transparent;
+  font-weight:600;font-size:15px;line-height:1;transition:.18s;
+  background:transparent;
+}
+.nav-link:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
+.nav-pill{background:var(--color-vino-600);border:1px solid rgba(255,255,255,.25);box-shadow:0 2px 4px rgba(0,0,0,.15) inset}
+.nav-pill:hover{background:var(--color-vino-500)}
+.nav-pill-strong{background:var(--color-vino-500);border-color:rgba(255,255,255,.35)}
+.nav-pill-strong:hover{background:var(--color-vino-400)}
+.logout-inline-form{display:inline}
+
+/* ================== Hero ================== */
+.hero{
+  background:var(--color-bg);
+  color:var(--color-text);
+  padding:56px 0 40px;
+  text-align:center;
+}
+.hero-title{font-size:46px;line-height:1.05;margin:0 0 16px;font-weight:800;letter-spacing:-.5px}
+.hero-subtitle{margin:0 auto 32px;max-width:840px;color:var(--color-muted);font-size:18px;line-height:1.4}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ================== Secciones ================== */
+.section{padding:48px 0}
+.section-title{margin:0 0 22px;font-size:26px;font-weight:800;letter-spacing:-.3px}
+.section-subtitle{margin:0 0 28px;color:var(--color-muted);font-size:15px}
+
+/* ================== Grid Base ================== */
+.grid{display:grid;gap:20px}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1080px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid-4{grid-template-columns:1fr}}
+
+/* ================== Card / Elementos Interactivos ================== */
+.card{
+  background:var(--color-bg);
+  border:1px solid var(--color-border);
+  border-radius:20px;
+  padding:20px 22px;
+  box-shadow:var(--shadow);
+  position:relative;
+  will-change:transform;
+  transition:transform .35s cubic-bezier(.17,.67,.23,1), box-shadow .35s, background .35s;
+  transform-style:preserve-3d;
+}
+
+/* ================== KPIs ================== */
+.kpi{display:flex;flex-direction:column;gap:10px;align-items:flex-start;justify-content:center;min-height:150px}
+.kpi-value{font-size:42px;font-weight:800;line-height:1;color:var(--color-vino-600)}
+.kpi-label{color:var(--color-text);font-size:13px;font-weight:700;letter-spacing:.5px;opacity:.8}
+
+/* ================== Botones ================== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 20px;border-radius:16px;border:1px solid transparent;cursor:pointer;
+  font-weight:600;text-decoration:none;transition:.18s;font-size:15px;
+  background:#fff;color:var(--color-vino-600);
+}
+.btn-primary{background:var(--color-vino-600);color:#fff}
+.btn-primary:hover{background:var(--color-vino-500)}
+.btn-light{background:#fff;color:var(--color-vino-600);border:1px solid var(--color-border)}
+.btn-light:hover{background:#f8fafc}
+.btn-outline{background:transparent;color:var(--color-vino-600);border-color:var(--color-vino-400)}
+.btn-outline:hover{background:rgba(142,26,60,.08)}
+.btn-large{font-size:18px;padding:14px 32px;border-radius:16px;font-weight:700}
+.small{padding:7px 12px;font-size:13px;border-radius:10px}
+
+/* ================== Formularios ================== */
+.form{max-width:780px;margin:auto}
+.form-group{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.form-group label{font-weight:700;font-size:15px}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:14px 16px;border:1px solid var(--color-border);border-radius:14px;
+  background:var(--color-bg);color:var(--color-text);font-size:15px
+}
+.form-group textarea{resize:vertical}
+.form-actions{margin-top:4px}
+.alert{border-radius:14px;padding:14px 16px;margin:0 0 16px;font-size:14px}
+.alert-success{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.alert-danger{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+
+/* ================== Footer ================== */
+.footer{margin-top:auto;background:var(--color-vino-700);color:#fff}
+.footer-inner{padding:26px 0;text-align:center;font-size:14px}
+
+/* ================== Page utils ================== */
+.page-title{margin:0 0 26px;font-size:32px;font-weight:800;letter-spacing:-.4px}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ================== CTA Banner ================== */
+.cta-banner{
+  background:var(--color-vino-700);
+  color:#fff;
+  padding:64px 60px;
+  border-radius:36px;
+  text-align:center;
+  box-shadow:0 20px 40px -12px rgba(0,0,0,.25);
+  max-width:1600px;
+  margin:0 auto;
+}
+.cta-banner h2{margin:0 0 18px;font-size:34px;font-weight:800;letter-spacing:-.5px}
+.cta-banner p{margin:0 0 32px;font-size:18px;max-width:840px;margin-left:auto;margin-right:auto;color:#f4f4f4}
+.cta-actions{display:flex;justify-content:center}
+
+/* ================== Estadísticas ================== */
+.stats-section{padding-top:36px}
+.stats-kpi-row{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:24px;
+  margin-bottom:40px;
+}
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:28px;
+  align-items:start;
+}
+.stats-block-title{
+  margin:0 0 14px;
+  font-size:18px;
+  font-weight:800;
+  color:var(--color-vino-600);
+  letter-spacing:.3px;
+}
+.mini-table-wrapper{overflow-x:auto}
+.mini-table{width:100%;border-collapse:collapse;font-size:14px}
+.mini-table thead th{
+  background:var(--color-vino-700);color:#fff;padding:12px 14px;text-align:left;
+  font-weight:700;font-size:13.5px;letter-spacing:.3px
+}
+.mini-table tbody td{padding:12px 14px;border-bottom:1px solid var(--color-border)}
+.mini-table tbody tr:last-child td{border-bottom:none}
+.stats-note{margin:0;font-size:15px;line-height:1.5;color:var(--color-text)}
+
+/* ================== Feature Showcase (Inicio) ================== */
+.feature-showcase{
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:40px;
+  align-items:center;
+  margin-bottom:30px;
+  min-height:320px;
+}
+.feature-text{display:flex;flex-direction:column;gap:14px}
+.feature-title{
+  margin:0;
+  font-size:36px;
+  line-height:1.1;
+  font-weight:800;
+  color:var(--color-vino-600);
+  letter-spacing:-.5px;
+}
+.feature-desc{margin:0;font-size:18px;color:var(--color-text);font-weight:600}
+.feature-detail{margin:0;font-size:15px;line-height:1.5;color:var(--color-muted)}
+.feature-media{text-align:center}
+.feature-img{
+  width:100%;
+  max-width:380px;
+  display:block;
+  margin:auto;
+  filter:drop-shadow(0 12px 28px rgba(0,0,0,.25));
+  transition:transform .6s cubic-bezier(.15,.7,.2,1);
+}
+.feature-showcase.fade-out .feature-img{opacity:.2;transform:scale(.96) rotate(-2deg)}
+.feature-showcase.fade-in .feature-img{opacity:1;transform:scale(1) rotate(0deg)}
+.feature-tabs{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+  margin-top:10px;
+}
+.feature-tab{
+  cursor:pointer;
+  padding:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  font-size:15px;
+  transition:background .25s;
+}
+.feature-tab.active-tab{
+  background:linear-gradient(135deg,var(--color-vino-600),var(--color-vino-500));
+  color:#fff;
+  box-shadow:0 10px 24px -12px rgba(107,15,42,.45);
+}
+.feature-tab-title{text-align:center}
+
+@media (max-width:1050px){
+  .feature-showcase{grid-template-columns:1fr 340px;gap:26px}
+  .feature-title{font-size:30px}
+  .feature-desc{font-size:16px}
+}
+@media (max-width:780px){
+  .feature-showcase{grid-template-columns:1fr;min-height:auto;text-align:left}
+  .feature-media{order:-1}
+  .feature-img{max-width:300px}
+}
+
+/* ================== Animación extra (suavizado retornos) ================== */
+.card, .btn, .nav-link{
+  transform-origin:center;
+}
+
+/* ================== Responsive extras ================== */
+@media (max-width:640px){
+  .hero-title{font-size:36px}
+  .cta-banner{padding:48px 32px}
+  .cta-banner h2{font-size:30px}
+  .kpi-value{font-size:34px}
+}
+
+/* (Fin del archivo) */
+
+/* =========================================================
+   ADICIONES: Animación de botones + Estilos específicos Panel
+   (Todo lo de arriba permanece intacto)
+   ========================================================= */
+
+/* Animación (zoom suave) para botones y para .card cuando se hace hover.
+   No modifica el resto del layout ni colores. */
+.btn:hover,
+.btn:focus{
+  transform:scale(1.05);
+  box-shadow:0 12px 24px -10px rgba(0,0,0,.18);
+}
+
+.card:hover{
+  transform:scale(1.03);
+  box-shadow:0 16px 32px -12px rgba(0,0,0,.18);
+}
+
+/* =============== Panel =============== */
+.panel-section{
+  padding-top:42px;
+}
+
+.panel-header{
+  display:flex;
+  align-items:center;
+  gap:28px;
+  flex-wrap:wrap;
+  margin-bottom:28px;
+}
+
+.panel-new-btn{
+  font-size:16px;
+  padding:16px 28px;
+  border-radius:12px;
+  font-weight:700;
+  background:var(--color-vino-600);
+  color:#fff;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+  transition:.25s;
+  border:1px solid var(--color-vino-600);
+}
+.panel-new-btn:hover{
+  background:var(--color-vino-500);
+  transform:scale(1.04);
+}
+
+.panel-table-card{
+  padding:0;
+  overflow:hidden;
+  border-radius:24px;
+}
+
+.panel-card-title{
+  margin:0;
+  padding:22px 26px 10px;
+  font-size:20px;
+  font-weight:800;
+  color:var(--color-vino-600);
+}
+
+.table-responsive{
+  width:100%;
+  overflow-x:auto;
+  padding:0 26px 26px;
+}
+
+.panel-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  font-size:15px;
+}
+
+.panel-table thead th{
+  background:var(--color-vino-700);
+  color:#fff;
+  padding:14px 16px;
+  font-weight:700;
+  text-align:left;
+  border-bottom:1px solid var(--color-border);
+  font-size:14px;
+}
+
+.panel-table tbody td{
+  padding:14px 16px;
+  border-bottom:1px solid var(--color-border);
+  vertical-align:middle;
+}
+
+.panel-table tbody tr:last-child td{
+  border-bottom:none;
+}
+
+.panel-actions{
+  display:flex;
+  gap:12px;
+}
+
+/* Badges (mantienen estilo, solo asegurar legibilidad) */
+.badge{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:999px;
+  color:#fff;
+  font-weight:700;
+  font-size:12px;
+  letter-spacing:.4px;
+}
+.badge-pendiente{background:#7d1238}
+.badge-proceso{background:#c67607}
+.badge-resuelto{background:#2e7d32}
+
+/* Ajuste responsive para botón grande del panel */
+@media (max-width:720px){
+  .panel-new-btn{
+    width:100%;
+    text-align:center;
+  }
+}
+
